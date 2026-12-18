@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="thumb/6.webp" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#103e38" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="A little birthday surprise made with care for Surakshitha."
+    />
+    <title>A Birthday Surprise for Surakshitha</title>
+    <link rel="preload" as="image" href="photos/07.jpg" />
+    <link rel="stylesheet" href="effects.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="story">
+      <header class="hero">
+        <div class="intro">
+          <div class="eyebrow">✧　a little celebration　·　2026　✧</div>
+          <div class="birthday">Happy Birthday</div>
+          <h1>Surakshitha</h1>
+          <p>
+            For someone who deserves a day as lovely and special as the joy she
+            brings. Ee roju motham mee kosame! ♡
+          </p>
+          <p class="telugu" lang="te">
+            నీ జీవితంలో ప్రతి రోజు ఆనందం, ఆరోగ్యం, ప్రశాంతత నిండాలి. పుట్టినరోజు
+            శుభాకాంక్షలు, సురక్షిత!
+          </p>
+          <a class="pill" href="#memories"
+            >Discover your surprise <span>↓</span></a
+          >
+        </div>
+      </header>
+      <main>
+        <section class="section" id="memories">
+          <div class="section-head">
+            <div class="kicker">little moments, big memories</div>
+            <h2>A gallery of smiles</h2>
+            <p class="sub">
+              A few captured moments, kept close like little treasures.
+            </p>
+          </div>
+          <div class="gallery" id="gallery"></div>
+          <div class="controls">
+            <button id="prev" aria-label="Previous memories">←</button
+            ><output id="count"></output
+            ><button id="next" aria-label="Next memories">→</button>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head">
+            <div class="kicker">press play on a memory</div>
+            <h2>A little music moment</h2>
+          </div>
+          <div class="vinyl-card">
+            <div class="record-wrap">
+              <div class="record" id="record">
+                <img src="thumb/0.webp" alt="A memory" />
+                <div class="hole"></div>
+              </div>
+            </div>
+            <div class="vinyl-copy">
+              <div class="note">for your special day ♡</div>
+              <h3>Our little soundtrack</h3>
+              <p>
+                Tap play for a soft original melody. Use the floating player for
+                Verdict.
+              </p>
+              <button class="pill" id="musicBtn">▶ Play melody</button>
+              <p id="musicStatus" style="font-size: 10px" aria-live="polite">
+                Tap play to start the original birthday melody. Keep this page
+                open while listening.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head">
+            <div class="kicker">make a wish</div>
+            <h2>A cake just for you</h2>
+          </div>
+          <div class="cake-area">
+            <div
+              class="cake"
+              id="cake"
+              role="button"
+              tabindex="0"
+              aria-label="Tap the cake to blow out the candle"
+            >
+              <div class="candle"><span class="flame" id="flame"></span></div>
+              <div class="icing">♡</div>
+            </div>
+            <p class="sub">
+              Tap the cake or the button to blow out the candle and make a wish.
+            </p>
+            <button class="pill" id="wishBtn">Make a wish ✨</button>
+            <p id="wishText" class="sub" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head">
+            <div class="kicker">one last little surprise</div>
+            <h2>Open your gift</h2>
+          </div>
+          <div class="message">
+            <div
+              class="gift"
+              id="gift"
+              role="button"
+              tabindex="0"
+              aria-label="Open gift"
+            >
+              🎁
+            </div>
+            <div class="sub">Tap the gift to open your birthday note</div>
+            <div class="hidden-note" id="giftNote">
+              <img
+                src="photos/14.png"
+                loading="lazy"
+                alt="2014 and 2026 together at the birthday cake"
+              />
+              <div class="script">Dear Surakshitha garu,</div>
+              <p>
+                Wishing you a birthday filled with happiness, peace and
+                beautiful moments. May every new day bring fresh reasons to
+                smile, and may your dreams find their way to you. Thank you for
+                being someone worth celebrating. Have the loveliest birthday! 💗
+              </p>
+              <p class="telugu" lang="te">
+                నీ ప్రతి కల నిజం కావాలి. నీ జీవితమంతా సంతోషం, ప్రేమ, ఆరోగ్యం,
+                విజయాలతో నిండిపోవాలి. నువ్వు ఎప్పుడూ ఇలాగే ఆనందంగా ఉండాలి.
+                హృదయపూర్వక పుట్టినరోజు శుభాకాంక్షలు!
+              </p>
+              <div class="script">With warm wishes ♡</div>
+            </div>
+          </div>
+        </section>
+        <footer class="footer">
+          MADE WITH <span class="heart">♥</span> FOR SURAKSHITHA · HAVE A
+          BEAUTIFUL BIRTHDAY
+        </footer>
+      </main>
+    </div>
+    <audio id="song" src="./verdict.mp3" preload="none"></audio>
+    <div id="dock" role="group" aria-label="Personal song">
+      <button id="songToggle" aria-label="Play Verdict">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M6 3L21 12L6 21Z" />
+          <path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z" />
+        </svg>
+        <span id="songState" aria-live="polite">Play Verdict</span>
+        <span class="levels" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i
+        ></span>
+      </button>
+      <button id="muteSong" aria-label="Mute Verdict">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9h4l6-5v16l-6-5H2Z" />
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <path class="sound" d="M15 8q4 4 0 8M18 5q7 7 0 14" />
+            <path class="silent" d="M16 9l6 6m0-6-6 6" />
+          </g>
+        </svg>
+      </button>
+    </div>
+    <dialog aria-label="Photo album">
+      <button id="closeAlbum" aria-label="Close">×</button
+      ><img id="large" alt="" />
+      <div class="controls">
+        <button id="back" aria-label="Previous photo">←</button
+        ><output id="position"></output
+        ><button id="forward" aria-label="Next photo">→</button>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

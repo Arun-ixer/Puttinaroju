@@ -1,0 +1,450 @@
+@font-face {
+  font-family: "Great Vibes";
+  src: url(greatvibes.ttf);
+}
+@font-face {
+  font-family: "Noto Sans Telugu";
+  src: url(notosanstelugu.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+.gallery {
+  scroll-behavior: smooth;
+}
+body {
+  --ink: #103e38;
+  --muted: #495f58;
+  margin: 0;
+  background: #fcf7ec;
+  color: var(--ink);
+  text-align: center;
+  font:
+    16px/1.65 Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+.hero {
+  background:
+    linear-gradient(transparent 34vw, #103e38bb 65vw, #103e38 92vw),
+    url(photos/07.jpg) center -2vw / 100% auto no-repeat #103e38;
+  color: #fff9eb;
+  padding: 65vw 5% 42px;
+}
+.intro {
+  max-width: 610px;
+  margin: auto;
+}
+.eyebrow,
+.kicker {
+  font: bold 10px/1.6 Arial;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffdc9b;
+}
+.birthday {
+  font: italic clamp(26px, 4vw, 44px) Georgia;
+  margin-top: 18px;
+}
+h1 {
+  font: normal min(17vw, 110px) / 1.3 "Great Vibes";
+  margin: 0;
+  color: #ffe1a3;
+}
+.hero p {
+  max-width: 450px;
+  margin: 8px auto 14px;
+  font-size: 15px;
+  text-wrap: balance;
+}
+button,
+.pill {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  border: none;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 40px;
+  background: var(--ink);
+  color: white;
+  padding: 14px 25px;
+  font: bold 14px Arial;
+  text-decoration: none;
+  transition: 0.25s;
+  margin-top: 10px;
+}
+.hero .pill {
+  background: #ffdfa2;
+  color: #103e38;
+}
+.pill:hover,
+.photo:hover,
+.gift:hover {
+  transform: translateY(-4px);
+}
+main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+.section {
+  padding: 48px 0;
+}
+.section + .section {
+  border-top: 1px solid #decfb5;
+}
+.kicker {
+  color: #995326;
+}
+h2 {
+  font: normal clamp(33px, 5vw, 52px) Georgia;
+  margin: 9px 0;
+  letter-spacing: -0.04em;
+}
+.section-head {
+  margin-bottom: 24px;
+}
+.sub {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 10px auto;
+  max-width: 410px;
+}
+.gallery {
+  display: flex;
+  gap: 14px;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 10px 0 18px;
+}
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+.photo {
+  flex: 0 0 calc(50% - 7px);
+  min-width: 0;
+  background: white;
+  padding: 7px;
+  box-shadow: 0 6px 14px #553a1415;
+  scroll-snap-align: start;
+  transition: 0.3s;
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+.photo span {
+  display: block;
+  font: italic clamp(13px, 2vw, 18px) Georgia;
+  padding: 12px 0 6px;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font: 14px Georgia;
+  letter-spacing: 0.12em;
+}
+.controls button,
+#closeAlbum {
+  border: 1px solid #b59963;
+  background: transparent;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font: 24px Arial;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: transparent;
+  color: white;
+  border: none;
+  max-width: 100%;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #061e1bf7;
+}
+#closeAlbum {
+  display: block;
+  margin: 0 0 10px auto;
+}
+#large {
+  display: block;
+  width: 94vw;
+  height: var(--photo-height);
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+#large.rotate {
+  width: var(--photo-height);
+  height: 94vw;
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 1px);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+dialog:has(.rotate) .controls {
+  margin-top: calc(var(--photo-height) + 12px);
+}
+.cake-area,
+.message {
+  max-width: 710px;
+  margin: auto;
+  background: #f5e7d2;
+  border-radius: 28px;
+  padding: 30px 6%;
+}
+.cake {
+  padding-top: 32px;
+  width: 180px;
+  margin: auto;
+  animation: bob 4s infinite ease-in-out;
+}
+.candle {
+  width: 14px;
+  height: 53px;
+  margin: auto;
+  position: relative;
+  background: repeating-linear-gradient(45deg, #c76350 0 7px, #fff4db 7px 14px);
+}
+.flame {
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  background: linear-gradient(#ef7629, #ffe878);
+  width: 18px;
+  height: 32px;
+  border-radius: 80% 20% 60% 50%;
+  box-shadow: 0 0 20px orange;
+}
+.icing {
+  background: linear-gradient(
+    #fff9eb 32%,
+    #efaaa0 32% 59%,
+    #ffdfbc 59% 70%,
+    #df897e 70%
+  );
+  border-radius: 50% 50% 15% 15% / 23% 23% 10% 10%;
+  font: 42px/105px Georgia;
+  color: white;
+  box-shadow: 0 7px #ab7542;
+  margin-bottom: 30px;
+}
+.message {
+  background: white;
+  box-shadow: 0 15px 44px #40281912;
+}
+.gift {
+  font-size: 78px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hidden-note {
+  display: none;
+  scroll-margin: 24px;
+}
+.hidden-note img {
+  width: min(240px, 85%);
+  border-radius: 120px 120px 6px 6px;
+  margin-bottom: 16px;
+}
+.script {
+  font: 36px "Great Vibes";
+  color: #96512c;
+}
+.footer {
+  padding: 22px 0 40px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+@media (max-width: 680px) {
+  .vinyl-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 18px;
+    gap: 12px;
+  }
+  .record {
+    width: 190px;
+  }
+}
+@media (min-width: 681px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(610px, 54vw, 850px);
+    padding: 60px 0;
+    background:
+      linear-gradient(90deg, #103e38 41%, transparent 66%),
+      url(photos/07.jpg) right 22% / 58% auto no-repeat #103e38;
+  }
+  .intro {
+    width: 51%;
+    margin: 0 0 0 2%;
+    padding: 0 2%;
+  }
+  h1 {
+    font-size: min(8.8vw, 112px);
+  }
+  .photo {
+    flex-basis: calc((100% - 42px) / 4);
+  }
+  .section {
+    padding: 70px 0;
+  }
+}
+@media (min-width: 681px) and (max-width: 1099px) {
+  .hero {
+    background-size:
+      100% 100%,
+      max(650px, 58vw) auto;
+    background-position:
+      center,
+      calc(75vw - 325px) 20%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .confetti-piece {
+    display: none;
+  }
+}
+.flame {
+  animation: flicker 0.65s infinite alternate;
+  transform-origin: bottom;
+}
+.photo {
+  animation: none;
+}
+.photo:nth-child(4) img,
+.photo:nth-child(6) img {
+  object-fit: contain;
+  background: #faf5ea;
+}
+
+/* Keep the floating player outside the scrollable birthday page. */
+:root {
+  --bar: calc(68px + env(safe-area-inset-bottom, 0px));
+  --photo-height: min(68dvh, calc(100dvh - var(--bar) - 140px));
+}
+.story {
+  height: calc(100vh - var(--bar));
+  height: calc(100dvh - var(--bar));
+  overflow: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+dialog {
+  bottom: var(--bar);
+  max-height: calc(100dvh - var(--bar));
+}
+#dock {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  z-index: 100;
+  bottom: calc(var(--bar) - 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #103e38;
+  color: #ffe1a3;
+  box-shadow: 0 4px 16px #10292133;
+  border: 1px solid #cfad70;
+  border-radius: 32px;
+  padding: 2px;
+  white-space: nowrap;
+}
+#dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  min-width: 46px;
+  background: none;
+  border-radius: 28px;
+  font: 600 14px Arial;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+#dock #songToggle {
+  padding: 0 16px;
+  background: #ffe1a3;
+  color: #103e38;
+}
+#dock.active #songToggle {
+  background: #20574e;
+  color: #fff2ce;
+}
+#dock svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+#dock .pause,
+#dock.active .play,
+#dock .silent,
+#dock.muted .sound {
+  display: none;
+}
+#dock.active .pause,
+#dock.muted .silent {
+  display: inline;
+}
+.levels {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.levels i {
+  width: 2px;
+  height: 13px;
+  background: currentColor;
+  border-radius: 3px;
+}
+.levels i:nth-child(odd) {
+  height: 8px;
+}
+.moving i {
+  animation: pulse 0.6s ease-in-out alternate infinite;
+}
+.moving i:nth-child(2) {
+  animation-delay: -0.35s;
+}
+.moving i:nth-child(3) {
+  animation-delay: -0.18s;
+}
+@keyframes pulse {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    scroll-behavior: auto;
+  }
+}
